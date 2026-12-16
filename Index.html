@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Objet — Kurasi Produk dalam Ruang 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ==========================================
+       HALAMAN 1: GALERI KURASI PRODUK
+       ========================================== -->
+  <section id="home-view" class="catalog-page">
+    <nav class="top-nav">
+      <a href="#home-view" class="brand-mark" onclick="return false;">ATELIER OBJET</a>
+      <div class="nav-controls">
+        <select id="currency-home" class="editorial-select" aria-label="Pilih Mata Uang">
+          <option value="IDR">IDR (Rp)</option>
+          <option value="USD">USD ($)</option>
+        </select>
+        <button id="open-cart-home" class="btn-bag-link" type="button" aria-label="Buka Tas Belanja">
+          Tas Belanja (<span id="cart-count-home">0</span>)
+        </button>
+      </div>
+    </nav>
+
+    <header class="catalog-hero">
+      <span class="micro-label">Kurasi Studio · Koleksi Permanen</span>
+
+      <h1>Bentuk, tekstur, dan proporsi dalam ruang tiga dimensi.</h1>
+      <p class="hero-lead">Amati setiap detail material di bawah pencahayaan studio, sesuaikan palet warna, dan miliki kurasi objek pilihan secara langsung.</p>
+
+      <div id="category-filters" class="filter-tabs" role="tablist">
+        <button class="filter-btn active" data-cat="all" type="button">Semua Koleksi</button>
+        <button class="filter-btn" data-cat="footwear" type="button">Alas Kaki</button>
+        <button class="filter-btn" data-cat="furniture" type="button">Furnitur</button>
+        <button class="filter-btn" data-cat="lifestyle" type="button">Objek Harian</button>
+        <button class="filter-btn" data-cat="collectible" type="button">Arsip & Koleksi</button>
+      </div>
+    </header>
+
+    <main id="catalog-grid" class="catalog-grid"></main>
+  </section>
+
+  <!-- ==========================================
+       HALAMAN 2: RUANG STUDIO 3D & PEMESANAN
+       ========================================== -->
+  <main id="detail-view" class="atelier-layout hidden">
+    <section id="viewer-stage" class="viewer-section bg-light">
+      <div class="viewer-topbar">
+        <button id="back-to-catalog" class="btn-back" type="button">← Kembali ke Koleksi</button>
+
+        <div class="topbar-right">
+          <div class="bg-switcher" title="Suasana Pencahayaan Studio">
+            <button class="bg-dot active" data-bg="light" style="background:#efece6" type="button" aria-label="Alabaster"></button>
+            <button class="bg-dot" data-bg="warm" style="background:#dfd7c8" type="button" aria-label="Travertine"></button>
+            <button class="bg-dot" data-bg="dark" style="background:#1c1917" type="button" aria-label="Obsidian"></button>
+          </div>
+          <button id="open-cart-detail" class="btn-bag-link" type="button" aria-label="Buka Tas Belanja">
+            Tas (<span id="cart-count-detail">0</span>)
+          </button>
+          <select id="currency-detail" class="editorial-select" aria-label="Pilih Mata Uang">
+            <option value="IDR">IDR</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="canvas-container">
+        <div id="model-loader-badge" class="loader-badge hidden">Menyiapkan objek studio...</div>
+        <div id="dim-badge" class="dim-badge">Insole 25.8 cm · EU 41</div>
+        <div id="gesture-hint" class="gesture-hint">Seret untuk memutar 360° · Cubit untuk memperbesar</div>
+      </div>
+
+      <div class="viewer-controls">
+        <button id="toggle-spin" class="active" type="button">Jeda Putar</button>
+        <button id="toggle-zoom" type="button">Perbesar</button>
+        <button id="reset-cam" type="button">Atur Ulang</button>
+        <button id="save-png" type="button">Unduh Foto</button>
+      </div>
+    </section>
+
+    <!-- Panel Editorial & Konfigurasi -->
+    <aside class="panel-section">
+      <header class="editorial-header">
+        <span id="detail-category" class="micro-label">Alas Kaki & Gerak</span>
+        <h1 id="detail-title" class="product-serif-title">AeroStride Knit Runner</h1>
+        <div class="price-headline-row">
+          <span id="hero-price" class="hero-price">Rp 749.000</span>
+          <span id="detail-stock" class="stock-caption">Tersedia · Pengiriman hari ini</span>
+        </div>
+        <p id="detail-subtitle" class="product-desc"></p>
+      </header>
+
+      <div class="config-block">
+        <div class="block-head">
+          <span class="block-num">01</span>
+          <h2>Ukuran & Proporsi</h2>
+        </div>
+        <div id="size-options" class="option-grid"></div>
+      </div>
+
+      <div class="config-block">
+        <div class="block-head">
+          <span class="block-num">02</span>
+          <h2>Material & Palet Warna</h2>
+        </div>
+        <div id="finish-options" class="finish-grid"></div>
+      </div>
+
+      <div class="config-block">
+        <div class="block-head">
+          <span class="block-num">03</span>
+          <h2>Kuantitas & Pengiriman</h2>
+        </div>
+        <div id="bundle-options" class="bundle-grid"></div>
+
+        <label class="field-label" for="shipping-select">Destinasi Pengiriman</label>
+        <select id="shipping-select" class="full-select"></select>
+
+        <div class="ledger-box">
+          <div class="ledger-row">
+            <span>Harga Satuan</span>
+            <span id="unit-price">Rp 749.000</span>
+          </div>
+          <div class="ledger-row">
+            <span>Estimasi Pengiriman</span>
+            <span id="ship-price">Gratis</span>
+          </div>
+          <div class="ledger-row total">
+            <span>Total</span>
+            <strong id="total-price">Rp 749.000</strong>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button id="wa-order" class="btn-editorial-primary" type="button">Pesan Langsung via WhatsApp</button>
+          <button id="add-to-cart" class="btn-editorial-secondary" type="button">Tambah ke Tas Belanja</button>
+        </div>
+
+        <button id="copy-quote" class="btn-text-link" type="button">Salin ringkasan spesifikasi</button>
+      </div>
+
+      <!-- Detail & Ulasan dalam Akordeon Tenang -->
+      <div class="accordion-group">
+        <details class="editorial-accordion" open>
+          <summary>Karakteristik & Material</summary>
+          <ul id="highlight-list" class="highlight-list"></ul>
+        </details>
+
+        <details class="editorial-accordion">
+          <summary>Catatan Klien (<span id="detail-rating">4.9 · 312 ulasan</span>)</summary>
+          <blockquote id="detail-review" class="review-quote"></blockquote>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==========================================
+       LACI TAS BELANJA (EDITORIAL BAG DRAWER)
+       ========================================== -->
+  <div id="cart-backdrop" class="cart-backdrop hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Tas Belanja">
+    <div class="cart-header">
+      <div>
+        <span class="micro-label">Ringkasan Pilihan</span>
+        <h2>Tas Belanja (<span id="cart-drawer-count">0</span>)</h2>
+      </div>
+      <div class="cart-header-actions">
+        <button id="clear-cart" class="btn-text-link hidden" type="button">Kosongkan</button>
+        <button id="close-cart" class="btn-close-drawer" type="button" aria-label="Tutup">✕</button>
+      </div>
+    </div>
+
+    <div id="cart-items-list" class="cart-items-list"></div>
+
+    <div id="cart-footer" class="cart-footer hidden">
+      <label class="field-label" for="cart-shipping-select">Destinasi Pengiriman</label>
+      <select id="cart-shipping-select" class="full-select"></select>
+
+      <div class="ledger-box" style="margin-bottom:14px;">
+        <div class="ledger-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-price">Rp 0</span>
+        </div>
+        <div class="ledger-row">
+          <span>Pengiriman</span>
+          <span id="cart-ship-price">Gratis</span>
+        </div>
+        <div class="ledger-row total">
+          <span>Total Akhir</span>
+          <strong id="cart-total-price">Rp 0</strong>
+        </div>
+      </div>
+
+      <button id="checkout-cart-wa" class="btn-editorial-primary" type="button" style="width:100%;margin-bottom:8px;">Selesaikan Pesanan via WhatsApp</button>
+      <button id="copy-cart-quote" class="btn-text-link" type="button">Salin daftar pesanan</button>
+    </div>
+  </aside>
+
+  <script type="module" src="scene.js"></script>
+</body>
+</html>
